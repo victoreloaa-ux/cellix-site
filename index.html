@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cellix Sistemas | Planilhas, automação e aplicativos sob medida</title>
+<meta name="description" content="Melhoria de planilhas Excel e Google Sheets, automação e aplicativos web sob medida para negócios de qualquer área. Atendimento online para todo o Brasil.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: técnico no que entrega, simples no que fala
+   IDEA: uma planilha que virou produto — células, grade, painel
+   PICTURE: painel de vendas de exemplo no topo, ao lado do título
+   COLOUR and TYPE: azul-noite, azul e azul-claro; Space Grotesk + Inter
+   LAYOUT: faixas largas, conteúdo até 1160px, empilha no celular */
+:root{color-scheme:light dark;--navy:#0F1B2D;--blue:#2563EB;--sky:#60A5FA;--bg:light-dark(#F4F6F9,#0B1422);--card:light-dark(#FFFFFF,#132238);--line:light-dark(#DDE3EA,#22344D);--ink:light-dark(#0F1B2D,#E8EEF5);--soft:light-dark(#45526A,#A9B8CA);--alt:light-dark(#E9EDF2,#0F1B2D)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Space Grotesk',Inter,sans-serif;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,4vw,36px);line-height:1.1;letter-spacing:-.6px}
+h3{font-size:20px;line-height:1.2}
+a{color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 max(4vw,16px)}
+.band{padding:clamp(48px,7vw,80px) 0}
+.lead{color:var(--soft);font-size:17px;max-width:660px;margin:12px 0 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 22px;border-radius:10px;font-weight:700;text-decoration:none;border:0;font:700 16px Inter,sans-serif;cursor:pointer}
+.btn:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.primary{background:var(--blue);color:#fff}.primary:hover{background:#1D4ED8}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--navy);color:#F4F6F9}
+.nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;padding-top:18px;padding-bottom:18px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font:700 22px 'Space Grotesk',sans-serif;letter-spacing:-.3px}
+.brand span{font-weight:500;color:#9FB3C8}
+.links{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;font-size:15px}
+.links a{color:#D3DCE6;text-decoration:none}.links a:hover{color:#fff}
+.links .btn{color:#fff;min-height:44px;padding:10px 18px}
+@media(max-width:600px){.links a:not(.btn){display:none}}
+.hero{display:flex;flex-wrap:wrap;gap:48px;align-items:center;padding-top:clamp(40px,6vw,72px);padding-bottom:clamp(56px,8vw,96px)}
+.hero-text{flex:1 1 480px;display:flex;flex-direction:column;gap:22px}
+.tag{font:500 14px 'JetBrains Mono',monospace;letter-spacing:.5px;color:var(--sky);margin:0}
+.hero h1{font-size:clamp(38px,5.4vw,56px);line-height:1.05;letter-spacing:-1.4px}
+.hero p.sub{margin:0;font-size:19px;line-height:1.55;color:#C3CEDA;max-width:580px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.ghost{color:#F4F6F9;border:1.5px solid #3B4D63;background:transparent}.ghost:hover{border-color:#9FB3C8}
+.panel{flex:1 1 360px;background:#fff;color:#0F1B2D;border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:16px;box-shadow:0 24px 60px -20px rgba(0,0,0,.5)}
+.panel-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px}
+.panel-head b{font:700 18px 'Space Grotesk',sans-serif}.panel-head small{font-size:13px;color:#556274}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,120px),1fr));gap:10px}
+.kpi{background:#F4F6F9;border-radius:10px;padding:12px}
+.kpi small{display:block;font-size:13px;color:#556274}.kpi b{display:block;font:700 clamp(16px,2vw,20px) 'Space Grotesk',sans-serif;margin-top:4px;white-space:nowrap}
+.bars{display:flex;align-items:flex-end;gap:10px;height:130px;border-bottom:1px solid #D5DCE4;padding:0 4px}
+.bars i{flex:1;background:#BFD3FA;border-radius:4px 4px 0 0;transform-origin:bottom;animation:grow .8s ease-out both}
+.bars i:last-child{background:var(--blue)}
+@keyframes grow{from{transform:scaleY(0)}}
+.months{display:flex;justify-content:space-between;font-size:13px;color:#556274;padding:0 4px}
+</style>
+<header class="top">
+  <div class="wrap nav">
+    <a class="brand" href="#inicio" aria-label="Cellix Sistemas, início">
+      <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect x="2" y="2" width="14" height="14" rx="3" fill="#2563EB"/><rect x="21" y="3" width="12" height="12" rx="2" fill="none" stroke="#60A5FA" stroke-width="2"/><rect x="3" y="21" width="12" height="12" rx="2" fill="none" stroke="#60A5FA" stroke-width="2"/><rect x="20" y="20" width="14" height="14" rx="3" fill="#60A5FA"/></svg>
+      Cellix <span>Sistemas</span>
+    </a>
+    <nav class="links" aria-label="Seções">
+      <a href="#servicos">Serviços</a>
+      <a href="#areas">Áreas</a>
+      <a href="#como">Como funciona</a>
+      <a class="btn primary" href="#contato">Pedir orçamento</a>
+    </nav>
+  </div>
+  <div class="wrap hero" id="inicio">
+    <div class="hero-text">
+      <p class="tag">Planilhas · Automação · Aplicativos web</p>
+      <h1>Planilhas inteligentes e aplicativos sob medida para o seu negócio.</h1>
+      <p class="sub">Melhoro e automatizo planilhas de qualquer área e desenvolvo aplicativos web que funcionam no celular e no computador. Atendimento online para todo o Brasil.</p>
+      <div class="ctas">
+        <a class="btn primary" href="#contato">Pedir orçamento grátis</a>
+        <a class="btn ghost" href="#servicos">Ver serviços e preços</a>
+      </div>
+    </div>
+    <figure class="panel" aria-label="Exemplo de painel de vendas com dados fictícios" style="margin:0">
+      <div class="panel-head"><b>Painel de vendas</b><small>Exemplo com dados fictícios</small></div>
+      <div class="kpis">
+        <div class="kpi"><small>Pedidos</small><b>128</b></div>
+        <div class="kpi"><small>Faturamento</small><b>R$ 46,3 mil</b></div>
+        <div class="kpi"><small>Ticket médio</small><b>R$ 362</b></div>
+      </div>
+      <div class="bars" aria-hidden="true"><i style="height:45%"></i><i style="height:60%"></i><i style="height:52%"></i><i style="height:74%"></i><i style="height:68%"></i><i style="height:92%"></i></div>
+      <div class="months" aria-hidden="true"><span>Jul</span><span>Ago</span><span>Set</span><span>Out</span><span>Nov</span><span>Dez</span></div>
+    </figure>
+  </div>
+</header>
+
+<style>.card p{margin:8px 0 0;color:var(--soft)}</style>
+<section class="band">
+  <div class="wrap">
+    <h2>Problemas que eu resolvo</h2>
+    <div class="grid" style="margin-top:28px">
+      <div class="card"><h3>Planilha que só uma pessoa entende</h3><p>Fórmula quebrada, aba duplicada, número que não bate no fim do mês.</p></div>
+      <div class="card"><h3>Trabalho manual todo dia</h3><p>Copiar, colar e montar relatório na mão toma horas que poderiam ir para o negócio.</p></div>
+      <div class="card"><h3>Processo que ainda roda no papel</h3><p>Agendamentos, pedidos, vistorias e ordens de serviço que pedem um app simples.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.svc{display:flex;flex-direction:column;gap:10px}
+.svc p{flex:1}
+.from{font-size:13px;color:var(--soft);margin:6px 0 0!important}
+.price{font:700 30px 'Space Grotesk',sans-serif;white-space:nowrap;margin:-6px 0 0!important;color:var(--ink)!important}
+.support{margin-top:20px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;background:light-dark(#E6EEFD,#14284A);border:1px solid light-dark(#BFD3FA,#29467A);border-radius:14px;padding:20px 24px}
+.support b.p{font:700 20px 'Space Grotesk',sans-serif;white-space:nowrap}
+</style>
+<section class="band" id="servicos" style="padding-top:0">
+  <div class="wrap">
+    <h2>Do ajuste de planilha ao aplicativo completo</h2>
+    <p class="lead">Preço fechado antes de começar. Os valores abaixo são o ponto de partida; o orçamento final depende do tamanho do projeto.</p>
+    <div class="grid" style="margin-top:32px">
+      <div class="card svc"><h3>Melhoria de planilhas</h3><p>Arrumo a planilha que você já usa: corrijo fórmulas, organizo abas, deixo bonita, rápida e à prova de erro.</p><p class="from">a partir de</p><p class="price">R$ 197</p></div>
+      <div class="card svc"><h3>Planilha automatizada com painel</h3><p>Planilha nova para qualquer controle, com lançamento simples, cálculos automáticos e dashboard.</p><p class="from">a partir de</p><p class="price">R$ 397</p></div>
+      <div class="card svc"><h3>Automação e integrações</h3><p>Relatórios que se montam sozinhos, formulários que alimentam a planilha, envio automático por e-mail.</p><p class="from">a partir de</p><p class="price">R$ 800</p></div>
+      <div class="card svc"><h3>Aplicativo web sob medida</h3><p>App com login, banco de dados e relatórios, que abre no celular e no computador sem instalar nada.</p><p class="from">a partir de</p><p class="price">R$ 2.500</p></div>
+    </div>
+    <div class="support"><span><strong>Suporte mensal:</strong> ajustes, novas funções e dúvidas da equipe, sem surpresa no preço.</span><b class="p">a partir de R$ 149/mês</b></div>
+  </div>
+</section>
+
+<style>
+.areas{background:var(--alt)}
+.area-grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));margin-top:28px}
+.area{background:var(--card);border-radius:12px;padding:16px 18px}
+.area b{display:block;font-size:16px}.area span{display:block;font-size:14px;color:var(--soft);margin-top:4px}
+</style>
+<section class="band areas" id="areas">
+  <div class="wrap">
+    <h2>Atendo qualquer área</h2>
+    <p class="lead">Se o seu negócio controla alguma coisa, dá para organizar numa planilha ou num app. Alguns exemplos:</p>
+    <div class="area-grid">
+      <div class="area"><b>Financeiro</b><span>Fluxo de caixa, contas a pagar e receber, DRE simples</span></div>
+      <div class="area"><b>Vendas</b><span>Pedidos, comissões, metas, CRM simples</span></div>
+      <div class="area"><b>Estoque e compras</b><span>Entradas, saídas, alerta de mínimo, cotações</span></div>
+      <div class="area"><b>RH e equipe</b><span>Escalas, ponto, férias, controle de tarefas</span></div>
+      <div class="area"><b>Logística e frota</b><span>Abastecimento, rotas, manutenção de veículos</span></div>
+      <div class="area"><b>Manutenção</b><span>Ordens de serviço, chamados, preventivas</span></div>
+      <div class="area"><b>Saúde e bem-estar</b><span>Agenda, cadastro de clientes, retornos</span></div>
+      <div class="area"><b>Educação e cursos</b><span>Alunos, turmas, frequência, mensalidades</span></div>
+      <div class="area"><b>Construção e obras</b><span>Orçamentos, medições, cronograma, materiais</span></div>
+      <div class="area"><b>Comércio e varejo</b><span>Catálogo, pedidos, precificação, caixa</span></div>
+      <div class="area"><b>Agro</b><span>Rebanho, safra, insumos, custos por talhão</span></div>
+      <div class="area"><b>Prestadores de serviço</b><span>Agendamento, orçamentos, checklist com fotos</span></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.steps{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));margin-top:32px}
+.step span{display:inline-flex;width:44px;height:44px;border-radius:10px;background:var(--navy);color:var(--sky);align-items:center;justify-content:center;font:500 17px 'JetBrains Mono',monospace;margin-bottom:12px}
+.step p{margin:6px 0 0;color:var(--soft);font-size:15px}
+.tech{margin-top:40px;background:var(--navy);color:#F4F6F9;border-radius:16px;padding:28px 32px}
+.tech h3{color:var(--sky);font-size:22px}.tech p{margin:8px 0 0;color:#D3DCE6;font-size:17px;max-width:840px}
+</style>
+<section class="band" id="como">
+  <div class="wrap">
+    <h2>Como funciona</h2>
+    <div class="steps">
+      <div class="step"><span>1</span><h3>Conversa</h3><p>Você me conta como é hoje e o que precisa. Pode mandar a planilha atual.</p></div>
+      <div class="step"><span>2</span><h3>Proposta</h3><p>Envio preço fechado, prazo e o que vai ser entregue. Só começo com seu ok.</p></div>
+      <div class="step"><span>3</span><h3>Entrega</h3><p>Você testa com a equipe e eu ajusto o que for preciso até ficar redondo.</p></div>
+      <div class="step"><span>4</span><h3>Suporte</h3><p>Se o negócio mudar, a ferramenta acompanha. Suporte mensal opcional.</p></div>
+    </div>
+    <div class="tech">
+      <h3>Tecnologia de verdade, linguagem simples</h3>
+      <p>Excel, Google Planilhas, Google Apps Script e aplicativos web modernos com banco de dados na nuvem. Você não precisa entender nada disso: eu explico em português claro e entrego algo que a equipe consegue usar desde o primeiro dia.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.faq{display:flex;flex-direction:column;gap:12px;margin-top:24px}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 24px}
+.faq summary{cursor:pointer;font:700 18px 'Space Grotesk',sans-serif;padding:18px 0;min-height:44px;list-style-position:outside}
+.faq summary:focus-visible{outline:3px solid var(--sky);outline-offset:4px;border-radius:4px}
+.faq p{margin:0 0 18px;color:var(--soft)}
+</style>
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2>Dúvidas comuns</h2>
+    <div class="faq">
+      <details open><summary>Atende qualquer área?</summary><p>Sim. Comércio, serviços, indústria, saúde, educação, agro: o que muda é o que vai ser controlado, e isso a gente define na conversa.</p></details>
+      <details><summary>Funciona no Excel e no Google Planilhas?</summary><p>Sim. Você escolhe onde quer usar e eu entrego no formato certo.</p></details>
+      <details><summary>Precisa instalar o aplicativo?</summary><p>Não. Os apps abrem no navegador do celular ou do computador, e dá para criar um atalho na tela inicial.</p></details>
+      <details><summary>Com quem ficam os meus dados?</summary><p>Com você. Planilhas e apps ficam em contas da sua empresa, e eu não uso seus dados para nada além do projeto.</p></details>
+      <details><summary>Atende fora da minha cidade?</summary><p>Sim. Todo o atendimento é online, para qualquer lugar do Brasil.</p></details>
+    </div>
+  </div>
+</section>
+
+<style>
+.contact{background:var(--blue);color:#fff}
+.contact .wrap{display:flex;flex-wrap:wrap;gap:28px;align-items:center;justify-content:space-between}
+.contact h2{font-size:clamp(30px,4.4vw,40px)}
+.contact p{margin:10px 0 0;font-size:18px;color:#E6EEFD}
+.mail{display:flex;flex-direction:column;gap:10px;flex:0 1 360px}
+.mail .addr{font:600 18px Inter,sans-serif;background:var(--navy);border-radius:10px;padding:16px 20px;text-align:center;overflow-wrap:anywhere;text-decoration:none;color:#fff}
+.copy{background:transparent;color:#fff;border:1.5px solid #BFD3FA}
+.copy:hover{background:rgba(255,255,255,.1)}
+</style>
+<section class="band contact" id="contato">
+  <div class="wrap">
+    <div style="flex:1 1 440px">
+      <h2>Me conta o que você precisa</h2>
+      <p>A primeira conversa e o orçamento são grátis. Mande um e-mail com o que você quer controlar ou automatizar. Se já tiver uma planilha, pode anexar.</p>
+    </div>
+    <div class="mail">
+      <a class="addr" href="mailto:contato.cellix@gmail.com?subject=Or%C3%A7amento%20Cellix">contato.cellix@gmail.com</a>
+      <button class="btn copy" type="button" id="copy">Copiar e-mail</button>
+    </div>
+  </div>
+</section>
+
+<footer style="background:var(--navy);color:#9FB3C8">
+  <div class="wrap" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-top:24px;padding-bottom:24px;font-size:14px">
+    <span>Cellix Sistemas · Planilhas, automação e aplicativos sob medida</span>
+    <span>Atendimento online para todo o Brasil</span>
+  </div>
+</footer>
+
+<script>
+{
+  const b = document.getElementById('copy');
+  b.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText('contato.cellix@gmail.com'); b.textContent = 'E-mail copiado'; }
+    catch (e) { b.textContent = 'contato.cellix@gmail.com'; }
+    setTimeout(() => { b.textContent = 'Copiar e-mail'; }, 2500);
+  });
+}
+</script>
+</body>
+</html>
