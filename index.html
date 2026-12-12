@@ -210,10 +210,10 @@ window.addEventListener('resize',function(){if(window.innerWidth>820)set(false)}
         <table>
           <tr><th>A</th><th>B</th><th>C</th><th>D</th></tr>
           <tr><td>data</td><td>cliente</td><td>valor</td><td>total</td></tr>
-          <tr><td class="y">12/7</td><td>joao</td><td>1.200,5</td><td class="err">#REF!</td></tr>
+          <tr><td class="y">12/7</td><td>joao</td><td>1.200,5</td><td class="err" data-fix="1.200,50">#REF!</td></tr>
           <tr><td>13-07</td><td class="y">JOÃO SILVA</td><td>980</td><td></td></tr>
-          <tr><td>14/07</td><td>Maria</td><td class="g">1500 ok?</td><td class="err">#N/D</td></tr>
-          <tr><td>??</td><td>maria s.</td><td>1,2 mil</td><td class="err">#VALOR!</td></tr>
+          <tr><td>14/07</td><td>Maria</td><td class="g">1500 ok?</td><td class="err" data-fix="2.480,00">#N/D</td></tr>
+          <tr><td>??</td><td>maria s.</td><td>1,2 mil</td><td class="err" data-fix="3.680,00">#VALOR!</td></tr>
         </table>
         <div class="m-note">Não mexer! Só a Ana sabe arrumar</div>
         <span class="scan"></span>
@@ -703,7 +703,10 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--sky);box
     const finish = () => { stage.classList.add('s1', 's2', 'done'); stage.querySelectorAll('[data-count]').forEach(count); };
     if (reduce) { finish(); return; }
     void stage.offsetWidth;
+    const errs = [...stage.querySelectorAll('[data-fix]')];
+    errs.forEach(td => { td.dataset.orig = td.dataset.orig || td.textContent; td.textContent = td.dataset.orig; });
     timers.push(setTimeout(() => stage.classList.add('s1'), 1300));
+    errs.forEach((td, i) => timers.push(setTimeout(() => { td.textContent = td.dataset.fix; }, 1500 + i * 250)));
     timers.push(setTimeout(() => stage.classList.add('s2'), 2500));
     timers.push(setTimeout(finish, 3100));
   };
